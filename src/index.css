@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+    color-scheme: light;
+    --page: #f1f5f9;
+    --surface: #ffffff;
+    --content: #111827;
+    --muted: #4b5563;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #1c1c1c;
+    --surface: #121214;
+    --content: #ffffff;
+    --muted: #9ca3af;
+}
+
+/* creates bg-page, bg-surface, text-content, text-muted */
+@theme inline {
+    --color-page: var(--page);
+    --color-surface: var(--surface);
+    --color-content: var(--content);
+    --color-muted: var(--muted);
+}
+
+body {
+    background-color: var(--page);
+    color: var(--content);
+}
+
+#tasklist::-webkit-scrollbar {
+    display: none;
+}
